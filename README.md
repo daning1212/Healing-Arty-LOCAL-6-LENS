@@ -15,7 +15,7 @@
 
 한 번의 검색으로 **인스타, 유튜브, 지도, 구글**까지 동시에 터는 로케이션 헌터용 검색 허브입니다.
 
-![preview](preview.png)
+<img width="490" height="431" alt="{FEAEE4CE-41D5-42D9-BB3E-480F1A9FFBD4}" src="https://github.com/user-attachments/assets/461c4c54-1061-4e43-b6b3-84ec157149ef" />
 
 ### ✨ 주요 기능
 
@@ -46,9 +46,8 @@
 - 100% Client-Side - 서버 없음, 설치 없음
 - Local Storage 기반 아카이브
 
-### 📂 파일 구조
 
-<img width="490" height="431" alt="{FEAEE4CE-41D5-42D9-BB3E-480F1A9FFBD4}" src="https://github.com/user-attachments/assets/461c4c54-1061-4e43-b6b3-84ec157149ef" />
+
 
 ### 📌 왜 만들었나?
 
