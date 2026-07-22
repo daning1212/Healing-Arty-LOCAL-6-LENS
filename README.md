@@ -11,7 +11,6 @@
 ## 💡 어떻게 쓰나요?
 
 **방법 1. 웹에서 바로 쓰기 (추천)**
-👉 https://daning1212.github.io/Healing-Arty-LOCAL-6-LENS/
 
 **방법 2. 파일로 소장하기**
 1. `index.html` 파일 우클릭 > 다른 이름으로 저장
