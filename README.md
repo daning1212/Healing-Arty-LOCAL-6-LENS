@@ -1,4 +1,14 @@
 # Healing Arty : LOCAL 6 LENS
+
+![HTML](https://img.shields.io/badge/HTML-6%20LENS-orange)
+![License](https://img.shields.io/badge/license-MIT-pink)
+![Made by](https://img.shields.io/badge/made%20by-Healingarty-6a5af9)
+
+**🔗 Live Demo:** https://daning1212.github.io/Healing-Arty-LOCAL-6-LENS/
+
+> MULTI LOCAL ARCHIVE • FIELD SCOUT
+
+# Healing Arty : LOCAL 6 LENS
 > MULTI LOCAL ARCHIVE • FIELD SCOUT
 
 다중 플랫폼 로컬 아카이빙 & 필드 스카우팅 툴
