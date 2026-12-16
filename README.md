@@ -1,66 +1,31 @@
-# Healing Arty : LOCAL 6 LENS
+# Healing Arty · LOCAL 6 LENS
 
-![HTML](https://img.shields.io/badge/HTML-6%20LENS-orange)
-![License](https://img.shields.io/badge/license-MIT-pink)
-![Made by](https://img.shields.io/badge/made%20by-Healingarty-6a5af9)
+촬영 후보지를 찾을 때 검색어 하나로 여섯 곳의 후기를 살펴보고, 동선과 방문 시간을 메모할 수 있는 도구입니다.
 
-**🔗 Live Demo:** https://daning1212.github.io/Healing-Arty-LOCAL-6-LENS/
+[바로 실행하기](https://daning1212.github.io/Healing-Arty-LOCAL-6-LENS/) · [홈페이지에서 열기](https://daning1212.github.io/healingarty/toys/local-6-lens.html) · [HTML 파일 받기](https://github.com/daning1212/Healing-Arty-LOCAL-6-LENS/raw/refs/heads/main/index.html)
 
-> MULTI LOCAL ARCHIVE • FIELD SCOUT
+## 촬영 후보지 찾기
 
-## 💡 어떻게 쓰나요?
+1. 검색창에 `청주 수암골`처럼 지역과 장소를 입력하세요. 추천어에서 `주차`나 `카페`를 붙여 범위를 좁힐 수 있습니다.
+2. 원하는 카드의 링크를 누르거나 **6곳 새 탭 ↗**을 선택하세요. 브라우저가 여러 탭을 차단하면 화면에 나타나는 링크를 하나씩 열어 보세요.
+3. **촬영 메모**에 후보지, 참고 링크, 방문 시간 등을 적으세요. 파일 이름을 정하고 **메모 저장 ↓**을 누르면 검색어와 작성 일시가 포함된 TXT 파일을 받습니다.
 
-**방법 1. 웹에서 바로 쓰기 (추천)**
+| 검색 카드 | 한 번에 열리는 결과 | 추가 선택 |
+| --- | --- | --- |
+| 네이버 블로그 | 최신순 블로그 글 | 카페 |
+| 네이버 동영상 | 동영상 | 통합 검색 |
+| TikTok | 키워드 검색 | |
+| Instagram | 공백과 특수문자를 정리한 해시태그 | |
+| YouTube Shorts | 검색어에 #shorts를 추가한 결과 | |
+| 네이버 지도 | 장소 검색 | |
 
-**방법 2. 파일로 소장하기**
-1. `index.html` 파일 우클릭 > 다른 이름으로 저장
-2. 더블클릭해서 열면 끝! (크롬 추천)
-# Healing Arty : LOCAL 6 LENS
-> MULTI LOCAL ARCHIVE • FIELD SCOUT
+**Enter**를 누르면 Google 검색이 열립니다. **Gemini** 버튼은 검색어 복사를 시도하고 Gemini를 새 탭에 엽니다. 열린 창에 직접 붙여넣으세요. 복사 권한이 없으면 검색어를 직접 입력하세요.
 
-다중 플랫폼 로컬 아카이빙 & 필드 스카우팅 툴
+## 저장과 실행 환경
 
-한 번의 검색으로 **인스타, 유튜브, 지도, 구글**까지 동시에 터는 로케이션 헌터용 검색 허브입니다.
+- 최근 검색어는 최대 20개까지 저장합니다. 마지막 검색어, 메모, 파일 이름, 밝기 설정도 현재 브라우저에 남습니다.
+- 홈페이지와 이 저장소의 실행 페이지는 같은 브라우저에서 저장 내용을 공유할 수 있습니다. 내려받은 파일이나 다른 기기와는 자동으로 동기화되지 않습니다. 중요한 메모는 TXT로 보관하세요.
+- 내려받은 `index.html`은 설치 없이 브라우저에서 열 수 있습니다. 외부 검색에는 인터넷 연결이 필요하며 일부 서비스는 로그인을 요구합니다.
+- 화면 구성과 검색 기능은 모두 [index.html](./index.html)에 들어 있습니다. [홈페이지 원본](https://github.com/daning1212/healingarty/blob/main/toys/local-6-lens.html)과 같은 버전입니다.
 
-<img width="490" height="431" alt="{FEAEE4CE-41D5-42D9-BB3E-480F1A9FFBD4}" src="https://github.com/user-attachments/assets/461c4c54-1061-4e43-b6b3-84ec157149ef" />
-
-### ✨ 주요 기능
-
-**1. 다중 검색 (Multi Search)**
-- 키워드 하나 입력하면 6개 플랫폼 동시 검색
-- 자동완성 추천: 맛집, 카페, 가볼만한곳, 데이트, 분위기 좋은 등
-- Google 버튼으로 즉시 구글 검색
-
-**2. 플랫폼별 원클릭 검색**
-- `인스타 검색` - 인스타그램 태그/장소 검색
-- `유튜브 검색` - 현장 브이로그, 리뷰 영상 바로 찾기
-- `지도 검색` - 네이버/구글 지도로 위치 확인
-
-**3. 촬영 메모 + TXT 저장**
-- 현장에서 바로 메모 작성
-- `.txt` 파일명으로 로컬 저장
-- 촬영 끝나고 아카이빙하기 편하게 설계
-
-### 🚀 사용법
-
-1. 상단 검색창에 지역 + 키워드 입력 (예: `다중 검색`, `성수 카페`)
-2. 원하는 플랫폼 버튼 클릭
-3. 하단 메모장에 현장 정보 기록 후 `메모 TXT로 저장`
-
-### 🛠 기술 스택
-
-- HTML / CSS / JavaScript (Vanilla)
-- 100% Client-Side - 서버 없음, 설치 없음
-- Local Storage 기반 아카이브
-
-
-
-
-### 📌 왜 만들었나?
-
-힐링아티 로케이션 스카우트 다니면서 매번 인스타 켜고, 유튜브 켜고, 지도 켜고 하기가 너무 번거로워서
-하나로 합친 나만의 필드 스카우트 툴입니다.
-
----
-© Healingarty 2026 • Multi Local Archive
-
+© 2026 Healing Arty

@@ -1,209 +1,101 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Healing Arty : LOCAL 6 LENS — Multi Local Archive</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCAL 6 LENS · Healing Arty</title>
 <style>
-
-  * { box-sizing: border-box; margin:0; padding:0; }
-  html, body { width:100%; max-width:100vw; overflow-x:hidden; }
-  body { font-family:'Inter', -apple-system, sans-serif; background:#FFF7F0; min-height:100vh; position:relative; }
-  .top { position:sticky; top:0; background:rgba(255,255,255,0.96); backdrop-filter: blur(12px); padding:14px 12px; box-shadow:0 2px 16px rgba(0,0,0,0.06); z-index:20; border-bottom:1px solid #f0e6df; width:100%; max-width:100vw; }
-  .logo-wrap { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:14px; width:100%; }
-  .logo-icon { width:36px; height:36px; border-radius:10px; background: linear-gradient(135deg,#FF6B35 0%,#FF9A6B 30%,#8B5CF6 70%,#4285F4 100%); display:flex; align-items:center; justify-content:center; color:white; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; flex-shrink:0; }
-  .logo-text { min-width:0; }
-  .logo-text .main { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; letter-spacing:-0.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .logo-text .main span { background: linear-gradient(90deg,#FF6B35,#8B5CF6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-  .logo-text .sub { font-size:8px; letter-spacing:1.8px; color:#999; font-weight:600; margin-top:2px; text-transform:uppercase; white-space:nowrap; }
-  .search-container { max-width:800px; margin:0 auto; position:relative; width:100%; }
-  .search-row { display:flex; gap:6px; width:100%; }
-  .search-row input { flex:1; min-width:0; padding:13px 14px; font-size:15px; border-radius:14px; border:2px solid #e8e0db; background:#fff; outline:none; }
-  .search-row input:focus { border-color:#4285F4; }
-  .search-row button { padding:0 14px; height:46px; color:white; border:none; border-radius:12px; font-weight:bold; cursor:pointer; font-size:13px; white-space:nowrap; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
-  .btn-google { background:#4285F4; min-width:64px; }
-  .btn-gemini { background:linear-gradient(135deg,#8B5CF6,#4285F4); width:46px; min-width:46px; font-size:18px; }
-  .suggestions { position:absolute; top:52px; left:0; right:0; background:white; border-radius:14px; box-shadow:0 12px 30px rgba(0,0,0,0.12); border:1px solid #f0e6df; max-height:260px; overflow-y:auto; display:none; z-index:30; width:100%; }
-  .suggestions.show { display:block; }
-  .sug-item { padding:11px 14px; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:8px; border-bottom:1px solid #faf6f3; }
-  .sug-item:last-child { border:none; }
-  .sug-item:hover { background:#FFF7F0; }
-  .sug-item .icon { font-size:12px; opacity:0.6; flex-shrink:0; }
-  .sug-item b { color:#FF6B35; }
-  .sug-header { padding:8px 14px; font-size:10px; color:#aaa; letter-spacing:1px; font-weight:600; background:#faf6f3; }
-  .chips { display:flex; gap:6px; overflow-x:auto; padding:10px 0 2px; max-width:800px; margin:8px auto 0; -webkit-overflow-scrolling:touch; scrollbar-width:none; width:100%; }
-  .chips::-webkit-scrollbar { display:none; }
-  .chip { background:#fff; border:1px solid #eee0d8; padding:7px 12px; border-radius:20px; font-size:12px; cursor:pointer; white-space:nowrap; flex-shrink:0; }
-  .grid { display:grid; grid-template-columns:1fr; gap:10px; padding:10px 12px; max-width:900px; margin:0 auto; width:100%; }
-  @media (min-width:600px){ .grid { grid-template-columns:1fr 1fr; padding:12px; } }
-  @media (min-width:900px){ .grid { grid-template-columns:1fr 1fr 1fr; } }
-  .panel { background:white; border-radius:16px; padding:12px; min-height:150px; display:flex; flex-direction:column; box-shadow:0 2px 12px rgba(0,0,0,0.04); border:1px solid #f5ede8; width:100%; max-width:100%; overflow:hidden; }
-  .panel-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px; }
-  .panel-header b { font-size:13px; white-space:nowrap; }
-  .badge { font-size:10px; padding:3px 7px; border-radius:10px; font-weight:600; white-space:nowrap; flex-shrink:0; }
-  .b-blog { background:#FFF0E8; color:#FF6B35; }
-  .b-clip { background:#E8F5E9; color:#2E7D32; }
-  .b-yt { background:#FFEBEE; color:#C62828; }
-  .b-map { background:#E3F2FD; color:#1565C0; }
-  .b-tiktok { background:#111; color:#fff; }
-  .b-insta { background:#FCE4EC; color:#E1306C; }
-  .query-display { background:#faf6f3; padding:8px 10px; border-radius:10px; font-size:11px; color:#555; margin:6px 0; border:1px dashed #e8ddd6; min-height:32px; word-break:break-all; overflow-wrap:break-word; }
-  .btn-row { display:flex; gap:6px; margin-top:auto; }
-  .btn-row .btn { flex:1; min-width:0; padding:10px 6px; color:white; text-align:center; border-radius:10px; font-size:11px; text-decoration:none; font-weight:bold; white-space:nowrap; }
-  .memo-section { max-width:900px; margin:12px auto; padding:0 12px 20px; width:100%; }
-  .memo-card { background:white; border-radius:18px; padding:14px; border:1px solid #f5ede8; width:100%; }
-  .memo-card textarea { width:100%; max-width:100%; height:70px; border:1px solid #eee0d8; border-radius:12px; padding:12px; margin-top:8px; font-size:13px; background:#faf6f3; }
-  .memo-row { display:flex; gap:8px; margin-top:8px; width:100%; } .memo-row input { flex:1; min-width:0; padding:10px; border:1px solid #eee0d8; border-radius:8px; background:#faf6f3; }
-
-</style>
-</head>
-<body>
-<div class="top">
-  <div class="logo-wrap">
-    <div class="logo-icon">HA</div>
-    <div class="logo-text"><div class="main">Healing Arty <span>: LOCAL 6 LENS</span></div><div class="sub">Multi Local Archive • Field Scout</div></div>
-  </div>
-  <div class="search-container">
-    <div class="search-row">
-      <input id="q" value="청주 선한영향력 가게" placeholder="검색어 입력" autocomplete="off" oninput="onInput()" onfocus="onFocus()" onkeydown="handleKey(event)">
-      <button class="btn-google" onclick="doGoogleSearch()">Google</button>
-      <button class="btn-gemini" onclick="doGeminiSearch()" title="Gemini AI 검색">✦</button>
-    </div>
-    <div id="suggestions" class="suggestions"></div>
-  </div>
-  <div class="chips">
-    <div class="chip" onclick="setQ('청주 선한영향력 가게')">선한가게</div>
-    <div class="chip" onclick="setQ('청주 착한가게')">착한가게</div>
-    <div class="chip" onclick="setQ('청주 공유냉장고')">공유냉장고</div>
-    <div class="chip" onclick="setQ('서울 연남동 맛집')">연남동 맛집</div>
-    <div class="chip" onclick="setQ('부산 해운대 카페')">해운대 카페</div>
-  </div>
-</div>
-
-<div class="grid">
-  <div class="panel"><div class="panel-header"><b>📝 네이버</b><span class="badge b-blog">블로그 / 카페</span></div><div class="query-display" id="qd1"></div><div class="btn-row"><a id="link1" class="btn" style="background:#03C75A;" target="_blank">블로그 검색</a><a id="link1b" class="btn" style="background:#1EC800;" target="_blank">카페검색</a></div></div>
-  <div class="panel"><div class="panel-header"><b>🎬 네이버</b><span class="badge b-clip">클립/통합</span></div><div class="query-display" id="qd2"></div><div class="btn-row"><a id="link2" class="btn" style="background:#2E7D32;" target="_blank">클립 검색</a><a id="link2b" class="btn" style="background:#03C75A;" target="_blank">네이버 검색</a></div></div>
-  <div class="panel"><div class="panel-header"><b>🎵 틱톡</b><span class="badge b-tiktok">숏폼</span></div><div class="query-display" id="qd3"></div><div class="btn-row"><a id="link3" class="btn" style="background:#000;" target="_blank">틱톡 검색</a></div></div>
-  <div class="panel"><div class="panel-header"><b>📸 인스타</b><span class="badge b-insta"># 해시태그</span></div><div class="query-display" id="qd4"></div><div class="btn-row"><a id="link4" class="btn" style="background:#E1306C;" target="_blank">인스타 검색</a></div></div>
-  <div class="panel"><div class="panel-header"><b>▶️ 유튜브 숏츠</b><span class="badge b-yt">인기순</span></div><div class="query-display" id="qd5"></div><div class="btn-row"><a id="link5" class="btn" style="background:#C62828;" target="_blank">유튜브 검색</a></div></div>
-  <div class="panel"><div class="panel-header"><b>🗺️ 네이버 지도</b><span class="badge b-map">플레이스</span></div><div class="query-display" id="qd6"></div><div class="btn-row"><a id="link6" class="btn" style="background:#1565C0;" target="_blank">지도 검색</a></div></div>
-</div>
-
-<div class="memo-section"><div class="memo-card"><b>📝 촬영 메모 + TXT 저장</b><div class="memo-row"><input id="fileTitle" value="촬영메모"><span style="line-height:38px;">.txt</span></div><textarea id="memo"></textarea><button class="btn" style="width:100%;margin-top:8px;padding:12px;background:#FF6B35;border:none;border-radius:12px;color:white;font-weight:bold;" onclick="saveTxt()">💾 메모 TXT로 저장</button></div></div>
-
-<footer style="text-align:center;padding:20px 0 28px;"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;color:#bbb;letter-spacing:1px;">HEALING ARTY — LOCAL 6 LENS</div><div style="font-size:10px;color:#ccc;margin-top:4px;">© Healingarty 2026 • Multi Local Archive</div></footer>
-
+*{box-sizing:border-box}body{margin:0;background:#f4f5ee;color:#1c302e;font:15px/1.55 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}main{width:min(1080px,92%);margin:auto}header,.line,.links,nav,.top{display:flex;align-items:center;gap:10px}header,.top{justify-content:space-between}header{padding:23px 0}header strong{letter-spacing:-.6px;font-size:19px}small,footer{font-size:12px;color:#566965}header small{letter-spacing:2px}svg{vertical-align:middle}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.05em;line-height:1.2}h1 span{color:#cff576}h2{font-size:18px;letter-spacing:-.04em}
+section{background:radial-gradient(circle at 95% 0,#295951,transparent 48%),#122f2e;border-radius:22px;padding:30px;color:white}section p{color:#c5d7cf;margin:8px 0 21px;font-size:14px}button,a,input,textarea{font:inherit;border:0;border-radius:10px;color:inherit;min-width:0}button,a{cursor:pointer;text-decoration:none;text-align:center;background:#eef2ed;font-size:14px;font-weight:650;padding:11px 15px;transition:background .16s}button:hover,a:hover{background:#dcebdc}button:disabled,a:not([href]){opacity:.45;cursor:default}input,textarea{padding:12px;background:white;color:#142d29;width:100%}input{font-size:16px}textarea{resize:vertical;border:1px solid #dbe1d9;margin-top:16px}#search{position:relative;background:white;padding:7px;border-radius:14px;color:#182e2a}#q{flex:1}#open{background:#c8f36b;padding:14px 22px}#open:hover{background:#b5ea48}#suggest{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:3;background:white;border-radius:12px;padding:8px;box-shadow:0 14px 44px #132b2c26;max-height:260px;overflow:auto}#suggest button{display:block;width:100%;text-align:left;background:white;overflow-wrap:anywhere}#suggest button:hover,#suggest button:focus{background:#eef4e9}nav{flex-wrap:wrap;margin-top:15px;gap:6px}nav button{border:1px solid #ffffff38;background:transparent;border-radius:30px;font-size:13px;font-weight:400;padding:6px 12px}nav button:hover{background:#ffffff20}#status{font-size:13px;color:#d6f5ac;margin-top:12px;min-height:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}article,.memo{background:#fff;border:1px solid #dae1d7;border-radius:17px;padding:21px;min-width:0}article .top{font:12px monospace;color:#687a75}i{display:grid;place-items:center;width:37px;height:37px;background:var(--c);color:white;border-radius:12px;font:700 20px Arial}article p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:#566965;margin:13px 0 17px}.links{gap:7px}.links a{flex:1;padding:10px 4px}.links a:first-child{background:#183c37;color:white}.links a:first-child:hover{background:#28584f}.memo input{border:1px solid #dae1d7;width:160px;padding:8px}.memo button{background:#c8f36b}.memo .top{flex-wrap:wrap}.memo .line{flex-wrap:wrap}footer{text-align:center;padding:23px 0}.top .line{min-width:0}#search svg{margin-left:10px}#clear{margin-left:auto}#clear:hover{color:white}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}section{padding:21px}#search{flex-wrap:wrap}#q{flex-basis:75%}#search button:not(#suggest button){flex:1;padding:12px 4px}#open{white-space:nowrap;min-width:110px}#clear{margin-left:0}}
+@media(max-width:535px){.grid{grid-template-columns:1fr;gap:10px}article{padding:16px}article p{margin:9px 0}header small{letter-spacing:0}section{padding:17px}#search{gap:5px}#search button{font-size:13px}nav button{font-size:12px;padding:6px 9px}.memo input{width:120px}.memo{padding:15px}.memo .line{gap:5px}#search svg{margin-left:2px}#open{min-width:96px}}
+@media(max-width:850px){#search{display:grid;grid-template-columns:1fr 1fr 1.45fr}#search svg{position:absolute;left:10px;top:20px}#q{grid-column:1/-1;padding-left:40px}#search>button{padding:12px 1px!important;min-width:0;white-space:nowrap}}
+#theme{border:1px solid #bccfc1;background:#e3ebdd;padding:8px 14px;border-radius:22px}
+body{background:#eef0e5}article,.memo{background:#fbfbf3}
+html.dark{color-scheme:dark;background:#101b19}
+.dark body{background:#101b19;color:#ecf1e4}
+.dark header svg{fill:#c8f36b}
+.dark #theme,.dark article,.dark .memo{background:#1b2c28;border-color:#344b42}
+.dark section{border:1px solid #35594b;background:radial-gradient(circle at 95% 0,#245146,transparent 58%),#15332e}
+.dark #search,.dark input,.dark textarea,.dark #suggest,.dark #suggest button{background:#101f1c;color:#eff5e9;border-color:#456256}
+.dark #search{box-shadow:inset 0 0 0 1px #4b6a5e}
+.dark input::placeholder,.dark textarea::placeholder{color:#a3b9ae}
+.dark article h2{color:#eff5e9!important}
+.dark article p,.dark article .top,.dark small,.dark footer{color:#b1c8be}
+.dark #google,.dark #gemini,.dark .links a,.dark #suggest button:hover,.dark #suggest button:focus{background:#304b42;color:#eff6ee}
+.dark .links a:first-child{background:#365e50;color:#e6ffc8}
+.dark #open,.dark #save{color:#122f2e}
+.dark #theme:hover,.dark #google:hover,.dark #gemini:hover,.dark .links a:hover{background:#456b5c}
+#retry p{margin:12px 0;font-size:13px}#quick{display:flex;gap:7px;flex-wrap:wrap}#quick a{background:#c8f36b;color:#142d29;padding:8px 12px}#quick a.used{background:#36594f;color:white}</style>
+<script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('lens-theme')!=='light')}catch{document.documentElement.classList.add('dark')}</script>
+<main><header><strong><svg width="34" height="30" viewBox="0 0 34 30" fill="#21453d" aria-hidden="true"><circle cx="5" cy="9" r="4"/><circle cx="15" cy="9" r="4"/><circle cx="25" cy="9" r="4"/><circle cx="5" cy="20" r="4"/><circle cx="15" cy="20" r="4"/><circle cx="25" cy="20" r="4" fill="#84b432"/></svg> Healing Arty</strong><button type="button" id="theme">☀ 밝게</button></header>
+<section><h1>LOCAL <span>6</span> LENS</h1><p>한 번 입력하고 여섯 곳에서 찾아보세요. 인터넷 연결이 필요합니다.<br>아래 01~06 카드의 첫 번째 검색 버튼이 각각 새 탭에서 열립니다. 카페와 통합 검색은 개별로 이용하세요.</p>
+<div id="search" class="line"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
+<input id="q" type="search" maxlength="300" autocomplete="off" aria-label="검색어" placeholder="지역, 장소 또는 키워드"><button id="google">Google</button><button id="gemini" title="검색어 복사 후 Gemini 열기">✦ Gemini</button><button id="open">6곳 새 탭 ↗</button><div id="suggest" hidden></div></div>
+<nav aria-label="추천 검색어" id="chips"></nav><div role="status" id="status"></div><div id="retry" hidden><p>한 탭만 열렸나요? 아래에서 하나씩 열거나 Chrome·Edge에서 이 사이트의 팝업을 허용한 뒤 다시 시도하세요.</p><div id="quick"></div></div></section>
+<div class="grid" id="grid"></div>
+<div class="memo"><div class="top"><h2>촬영 메모</h2><div class="line"><input id="title" aria-label="파일 이름" maxlength="100"><small>.txt</small><button id="save">메모 저장 ↓</button></div></div><textarea rows="4" id="memo" aria-label="촬영 메모" placeholder="촬영 후보지, 참고 링크, 방문 시간 등을 기록하세요."></textarea><small id="local">메모는 이 브라우저에 자동 저장됩니다. 검색어와 날짜를 함께 보관하려면 메모 저장을 누르세요.</small></div>
+<footer>© 2026 Healing Arty　·　LOCAL 6 LENS</footer></main>
 <script>
-const baseKeywords = [
-  "맛집","카페","가볼만한곳","데이트","분위기 좋은","가성비","혼밥","사진맛집","핫플","신상","로컬맛집",
-  "후기","추천","가격","메뉴","위치","영업시간","주차","예약","포장","배달",
-  "선한영향력 가게","착한가게","공유냉장고","착한가격업소"
-];
-let searchHistory = JSON.parse(localStorage.getItem('ha_search_history')||'[]');
-
-function setQ(v){ document.getElementById('q').value=v; addToHistory(v); doSearch(); hideSug(); }
-function getQ(){ return document.getElementById('q').value.trim(); }
-function toHashtag(str){ return str.replace(/\s+/g,'').replace(/[^가-힣a-zA-Z0-9]/g,''); }
-
-function doSearch(){
-  const raw = getQ(); if(!raw) return;
-  const q = encodeURIComponent(raw);
-  const hashtag = toHashtag(raw);
-  ['qd1','qd2','qd3','qd4','qd5','qd6'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(id==='qd4') el.innerText = '#' + hashtag;
-    else el.innerText = raw;
-  });
-  document.getElementById('link1').href = `https://search.naver.com/search.naver?where=blog&query=${q}&sm=tab_opt&nso=so:dd`;
-  document.getElementById('link1b').href = `https://search.naver.com/search.naver?ssc=tab.cafe.all&sm=tab_jum&query=${q}`;
-  document.getElementById('link2').href = `https://search.naver.com/search.naver?where=video&sm=tab_jum&query=${q}`;
-  document.getElementById('link2b').href = `https://search.naver.com/search.naver?query=${q}`;
-  document.getElementById('link3').href = `https://www.tiktok.com/search?q=${q}`;
-  document.getElementById('link4').href = `https://www.instagram.com/explore/tags/${encodeURIComponent(hashtag)}/`;
-  document.getElementById('link5').href = `https://www.youtube.com/results?search_query=${q}+shorts&sp=EgQQARgB`;
-  document.getElementById('link6').href = `https://map.naver.com/v5/search/${q}`;
-  localStorage.setItem('cheongju_q', raw);
+const $=id=>document.getElementById(id),q=$('q'),s=$('suggest'),statusBox=$('status'),raw=()=>q.value.trim()
+function warn(){$('local').textContent='브라우저 저장을 사용할 수 없습니다. 메모를 TXT로 저장해 주세요.'}
+function read(k,d){try{return localStorage.getItem(k)??d}catch{warn();return d}}
+function write(k,v){try{localStorage.setItem(k,v)}catch{warn()}}
+function themeLabel(){$('theme').textContent=document.documentElement.classList.contains('dark')?'☀ 밝게':'☾ 어둡게'}
+themeLabel()
+$('theme').onclick=()=>{const dark=document.documentElement.classList.toggle('dark');themeLabel();write('lens-theme',dark?'dark':'light')}
+let past=[]
+try{const a=JSON.parse(read('ha_search_history','[]'));if(Array.isArray(a))past=a.filter(x=>typeof x==='string').slice(0,20)}catch{}
+function remember(){if(!raw())return;past=[raw(),...past.filter(x=>x!==raw())].slice(0,20);write('ha_search_history',JSON.stringify(past));s.hidden=true}
+function choose(v){q.value=v;refresh();s.hidden=true}
+function button(el,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;el.append(b);return b}
+for(let v of ['청주 선한영향력 가게','청주 착한가게','청주 공유냉장고','서울 연남동 맛집','부산 해운대 카페'])button($('chips'),v,()=>choose(v))
+button($('chips'),'기록 지우기',()=>{past=[];write('ha_search_history','[]');choose('');q.focus()}).id='clear'
+const n='https://search.naver.com/search.naver?',defs=[
+['N','#057e48','네이버 블로그','블로그','카페'],
+['N','#12654f','네이버 동영상','동영상','통합 검색'],
+['♪','#17222a','TikTok','틱톡 검색'],
+['#','linear-gradient(135deg,#7b35ce,#d52c63,#ec8b31)','Instagram','해시태그 검색'],
+['▶','#d92230','YouTube Shorts','쇼츠 검색'],
+['⌖','#2065be','네이버 지도','지도 검색']]
+const groups=defs.map(([icon,c,name,...labels],i)=>{
+let el=document.createElement('article');el.innerHTML='<div class="top"><div class="line"><i aria-hidden="true" style="--c:'+c+'">'+icon+'</i><h2 style="color:#183431;font-family:Segoe UI,sans-serif">'+name+'</h2></div>0'+(i+1)+'</div><p></p><div class="links"></div>'
+$('grid').append(el)
+let links=labels.map(label=>{let a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';a.onclick=()=>{if(a.hasAttribute('href'))remember()};el.lastChild.append(a);return a})
+return {p:el.querySelector('p'),links}})
+function refresh(){
+$('retry').hidden=true
+let t=raw(),v=encodeURIComponent(t),tag=t.normalize().replace(/[^\p{L}\p{M}\p{N}_]/gu,'')
+let urls=[[n+'where=blog&query='+v+'&nso=so:dd',n+'ssc=tab.cafe.all&query='+v],[n+'where=video&query='+v,n+'query='+v],['https://www.tiktok.com/search?q='+v],[tag?'https://www.instagram.com/explore/tags/'+encodeURIComponent(tag)+'/':''],['https://www.youtube.com/results?search_query='+v+'+%23shorts'],['https://map.naver.com/p/search/'+v]]
+groups.forEach(({p,links},i)=>{p.textContent=p.title=!t?'검색어를 입력하세요':i===3?tag?'#'+tag:'해시태그에 쓸 문자가 없어요':t;links.forEach((a,j)=>{if(t&&urls[i][j])a.href=urls[i][j];else a.removeAttribute('href')})})
+for(let id of ['open','google','gemini'])$(id).disabled=!t
+$('open').textContent=(tag||!t?'6':'5')+'곳 새 탭 ↗'
+statusBox.textContent=t?'여러 탭이 열리지 않으면 이 사이트의 팝업을 허용하세요. Enter는 Google 검색입니다.':'검색어를 입력하면 링크가 준비됩니다.'
+write('cheongju_q',q.value)
 }
-
-function onInput(){ doSearch(); showSuggestions(); }
-function onFocus(){ showSuggestions(); }
-function handleKey(e){ if(e.key==='Enter'){ addToHistory(getQ()); doGoogleSearch(); hideSug(); } if(e.key==='Escape') hideSug(); }
-
-function addToHistory(q){
-  if(!q || q.length<2) return;
-  searchHistory = [q, ...searchHistory.filter(x=>x!==q)].slice(0,20);
-  localStorage.setItem('ha_search_history', JSON.stringify(searchHistory));
-}
-
-function showSuggestions(){
-  const raw = getQ();
-  const container = document.getElementById('suggestions');
-  if(!raw || raw.length<1){ hideSug(); return; }
-  
-  let sug = [];
-  
-  // 1. History based - 내가 검색한 것 중 비슷한 거
-  const histMatch = searchHistory.filter(h=> h!==raw && h.toLowerCase().includes(raw.toLowerCase().split(' ')[0]) ).slice(0,4);
-  histMatch.forEach(h=> sug.push({text:h, type:'history', icon:'🕒'}));
-  
-  // 2. 현재 검색어 + 키워드 조합
-  const suffixes = baseKeywords.filter(k=> !raw.includes(k));
-  const topSuffix = raw.split(' ').length===1 ? suffixes.slice(0,8) : suffixes.slice(0,6);
-  topSuffix.forEach(k=>{
-    // 청주 맛집 같은 경우 청주 제외하고 붙이기
-    if(raw.length<15) sug.push({text: raw + ' ' + k, type:'related', icon:'🔍'});
-  });
-  
-  // 3. 지역 확장 추천
-  if(raw.includes('청주')){
-    const rest = raw.replace('청주','').trim();
-    if(rest) {
-      ['서울 '+rest, '부산 '+rest, '제주 '+rest, '대전 '+rest].forEach(t=> sug.push({text:t, type:'expand', icon:'📍'}));
-    }
-  }
-  if(raw.includes('맛집') && !raw.includes('청주') && raw.length<10){
-    sug.unshift({text:'청주 '+raw, type:'related', icon:'📍'});
-  }
-  
-  sug = sug.slice(0,9);
-  if(sug.length===0){ hideSug(); return; }
-  
-  let html = '';
-  if(histMatch.length>0) html += `<div class="sug-header">최근 검색한 비슷한 검색어</div>`;
-  sug.forEach((s,i)=>{
-    if(i===histMatch.length && histMatch.length>0) html += `<div class="sug-header">추천 검색어</div>`;
-    if(i===0 && histMatch.length===0) html += `<div class="sug-header">비슷한 추천 검색어</div>`;
-    const highlighted = s.text.replace(raw, `<b>${raw}</b>`);
-    html += `<div class="sug-item" onclick="setQ('${s.text.replace(/'/g,"\'")}')"><span class="icon">${s.icon}</span><span>${highlighted}</span></div>`;
-  });
-  
-  container.innerHTML = html;
-  container.classList.add('show');
-}
-
-function hideSug(){ document.getElementById('suggestions').classList.remove('show'); }
-
-function doGoogleSearch(){ addToHistory(getQ()); doSearch(); const q=encodeURIComponent(getQ()); window.open(`https://www.google.com/search?q=${q}`,'_blank'); }
-function doGeminiSearch(){ addToHistory(getQ()); doSearch(); const q=encodeURIComponent(getQ()); window.open(`https://gemini.google.com/app?q=${q}`,'_blank'); }
-
-function saveTxt(){
-  const title=document.getElementById('fileTitle').value||'촬영메모';
-  const memo=document.getElementById('memo').value;
-  const q=getQ();
-  const date=new Date().toLocaleString('ko-KR');
-  const content=`[검색어] ${q}\n[작성일] ${date}\n\n[메모]\n${memo}\n`;
-  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=title+'.txt'; a.click();
-}
-
-document.addEventListener('click', (e)=>{ if(!e.target.closest('.search-container')) hideSug(); });
-document.getElementById('memo').value = localStorage.getItem('cheongju_memo') || '';
-document.getElementById('fileTitle').value = localStorage.getItem('cheongju_title') || '촬영메모';
-document.getElementById('q').value = localStorage.getItem('cheongju_q') || '청주 선한영향력 가게';
-document.getElementById('memo').addEventListener('input', e=>localStorage.setItem('cheongju_memo', e.target.value));
-document.getElementById('fileTitle').addEventListener('input', e=>localStorage.setItem('cheongju_title', e.target.value));
-doSearch();
-</script>
-</body>
-</html>
+function suggestions(){
+let t=raw();s.replaceChildren();let options=past.filter(x=>x!==t&&x.toLowerCase().includes(t.toLowerCase())).slice(0,4)
+if(t&&t.length<30){
+if(t.startsWith('청주 '))for(let city of ['서울','부산','제주'])options.push(city+t.slice(2))
+for(let k of ['맛집','카페','가볼만한곳','데이트','후기','주차','메뉴','가격','예약'])if(!t.includes(k))options.push(t+' '+k)}
+for(let v of [...new Set(options)].slice(0,8))button(s,(past.includes(v)?'최근　':'추천　')+v,()=>choose(v))
+s.hidden=!s.childElementCount}
+q.oninput=()=>{refresh();suggestions()};q.onfocus=suggestions
+document.addEventListener('pointerdown',e=>{if(!s.contains(e.target)&&e.target!==q)s.hidden=true})
+document.addEventListener('focusin',e=>{if(!s.contains(e.target)&&e.target!==q)s.hidden=true})
+document.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return
+if(e.key==='Escape'&&!s.hidden){e.preventDefault();if(s.contains(e.target))q.focus();s.hidden=true}
+if(e.target===q&&e.key==='Enter')$('google').click()
+if(!s.hidden&&e.key==='ArrowDown'&&(e.target===q||s.contains(e.target))){e.preventDefault();(e.target===q?s.firstChild:e.target.nextSibling||s.firstChild)?.focus()}
+if(s.contains(e.target)&&e.key==='ArrowUp'){e.preventDefault();(e.target.previousSibling||q).focus()}})
+$('google').onclick=()=>{remember();window.open('https://www.google.com/search?q='+encodeURIComponent(raw()),'_blank','noopener,noreferrer')}
+$('gemini').onclick=()=>{remember();const t=raw();statusBox.textContent='검색어를 Gemini에 직접 붙여넣어 주세요.';navigator.clipboard?.writeText(t).then(()=>statusBox.textContent='검색어를 복사했어요. Gemini에 붙여넣으세요.').catch(()=>{});window.open('https://gemini.google.com/app','_blank','noopener,noreferrer')}
+$('open').onclick=()=>{remember();let count=0,total=0;$('quick').replaceChildren();$('retry').hidden=false
+for(const a of document.querySelectorAll('#grid .links a:first-child[href]')){total++
+const link=a.cloneNode(false)
+link.textContent=a.closest('article').querySelector('h2').textContent+' ↗'
+link.onclick=()=>link.classList.add('used')
+$('quick').append(link)
+try{let w=window.open(a.href,'_blank');if(w){count++;w.opener=null}}catch{}}
+statusBox.textContent=count===total?count+'곳의 검색 결과를 새 탭으로 요청했습니다. 일부 서비스는 로그인이 필요합니다.':'브라우저가 일부 탭을 차단했을 수 있어요. 아래에서 검색 결과를 열어 주세요.'}
+for(let [id,key,d] of [['title','cheongju_title','촬영메모'],['memo','cheongju_memo','']]){$(id).value=read(key,d);$(id).oninput=()=>write(key,$(id).value)}
+$('save').onclick=()=>{let a=document.createElement('a');a.download=($('title').value.trim().replace(/\.txt$/i,'').replace(/[\\/:*?"<>|]/g,'_')||'촬영메모')+'.txt';a.href=URL.createObjectURL(new Blob(['\uFEFF[검색어] '+raw()+'\n[작성일] '+new Date().toLocaleString('ko-KR')+'\n\n[메모]\n'+$('memo').value],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+q.value=read('cheongju_q','청주 선한영향력 가게');refresh()
+</script></html>
